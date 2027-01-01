@@ -19,7 +19,9 @@ jobs:
           npm run build
       - name: Build APK
         run: |
+          rm -f capacitor.config.json
           npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Mono FNF" "com.monofnf.game" --web-dir dist
           npx cap add android
           npx cap sync android
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/g' android/app/src/main/AndroidManifest.xml
