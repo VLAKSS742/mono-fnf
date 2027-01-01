@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-elevated: #141414;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.62);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-display);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth compositor-only press animations for every interactive UI element */
+.ui-press {
+  transition:
+    transform 170ms var(--ease-spring),
+    background-color 160ms var(--ease-spring),
+    border-color 160ms var(--ease-spring),
+    color 160ms var(--ease-spring),
+    opacity 160ms var(--ease-spring);
+  will-change: transform;
+}
+
+.ui-press:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.015);
+}
+
+.ui-press:active:not(:disabled) {
+  transform: scale(0.945);
+  transition-duration: 75ms;
+}
+
+.ui-press:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.ui-press-soft {
+  transition:
+    transform 180ms var(--ease-spring),
+    background-color 160ms var(--ease-spring),
+    border-color 160ms var(--ease-spring),
+    opacity 160ms var(--ease-spring);
+  will-change: transform;
+}
+
+.ui-press-soft:active:not(:disabled) {
+  transform: scale(0.975);
+  transition-duration: 80ms;
+}
+
+.ui-press-soft:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes popCheck {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-modal {
+  animation: modalEnter 220ms var(--ease-spring) both;
+}
+
+.animate-overlay {
+  animation: overlayFade 160ms ease-out both;
+}
+
+.animate-pop-check {
+  animation: popCheck 190ms var(--ease-spring) both;
+}
+
+/* Custom minimal range slider */
+input[type="range"].mono-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].mono-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-spring);
+}
+
+input[type="range"].mono-range:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+
+input[type="range"].mono-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-spring);
+}
+
+input[type="range"].mono-range:active::-moz-range-thumb {
+  transform: scale(1.22);
+}
+
+.mono-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mono-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mono-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-press,
+  .ui-press-soft,
+  .animate-modal,
+  .animate-overlay,
+  .animate-pop-check {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
