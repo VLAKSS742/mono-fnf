@@ -15,11 +15,11 @@ jobs:
           java-version: '17'
       - name: Build Web
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
       - name: Build APK
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android
           npx cap sync android
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/g' android/app/src/main/AndroidManifest.xml
