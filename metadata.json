@@ -1,0 +1,6 @@
+{
+  "name": "Mono FNF",
+  "description": "Плавный минималистичный ритм-плеер с импортом JSON и аудио, белыми круглыми стрелками, сенсорными хитбоксами и рейтингами Psych Engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
